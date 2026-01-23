@@ -10,8 +10,10 @@ import java.io.File;
 
 public class FillingFormAndCapture extends  BasePage{
 
+
     //Constructor
-    public FillingFormAndCapture(WebDriver driver) {
+    public FillingFormAndCapture(WebDriver driver)
+    {
         super(driver);
     }
 
@@ -23,47 +25,56 @@ public class FillingFormAndCapture extends  BasePage{
     By organizationSize = By.xpath("//select[@id='organizationSize']");
     By intrestedIn = By.xpath("//select[@id='interestedIn']");
     By scheduleDemoButton = By.xpath("//button[text()='Schedule a demo']");
-    Select select;
 
-    //Methods
-    public void enterName(String name) {
+
+
+    //Actions
+    public void enterName(String name)
+    {
         driver.findElement(inputName).sendKeys(name);
     }
 
-    public void enterOrganizationName(String organizationName) {
+    public void enterOrganizationName(String organizationName)
+    {
         driver.findElement(inputOrganizationName).sendKeys(organizationName);
     }
 
-    public void enterContactNumber(String contactNumber) {
+    public void enterContactNumber(String contactNumber)
+    {
         driver.findElement(inputContactNumber).sendKeys(contactNumber);
     }
 
-    public void enterOfficialEmailId(String officialEmailId) {
+    public void enterOfficialEmailId(String officialEmailId)
+    {
         driver.findElement(inputOfficialEmailId).sendKeys(officialEmailId);
     }
 
-    public void selectOrganizationSize(String size) {
+    public void selectOrganizationSize(String size)
+    {
         select = new Select(driver.findElement(organizationSize));
         select.selectByVisibleText(size);
     }
 
-    public void selectIntrestedIn(String interest) {
+    public void selectIntrestedIn(String interest)
+    {
         select = new Select(driver.findElement(intrestedIn));
         select.selectByVisibleText(interest);
     }
 
-    public void takeScreenshot(String filePath) {
-        TakesScreenshot ts = (TakesScreenshot) driver;
+    public void takeScreenshot(String filePath)
+    {
         File f = ts.getScreenshotAs(OutputType.FILE);
         File file = new File(filePath);
         f.renameTo(file);
     }
 
-    public boolean isEnabledScheduleDemoButton() {
+    public boolean isEnabledScheduleDemoButton()
+    {
         return driver.findElement(scheduleDemoButton).isEnabled();
     }
 
-    public void gotoPreviousPage() {
+    public void gotoPreviousPage()
+    {
         driver.navigate().back();
     }
 

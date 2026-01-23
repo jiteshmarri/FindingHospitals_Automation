@@ -1,0 +1,183 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>AI-style Test Report (Heuristic)</title>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;margin:20px;}
+  .sec{margin-bottom:28px;}
+  .failed{background:#ffecec;border-left:4px solid #ff4d4f;padding:12px;}
+  .passed{background:#ecfff0;border-left:4px solid #52c41a;padding:12px;}
+  .skipped{background:#fffbe6;border-left:4px solid #faad14;padding:12px;}
+  pre{background:#f7f7f7;padding:10px;overflow:auto;}
+  code{white-space:pre-wrap;}
+  .prompt{background:#f0f7ff;border-left:4px solid #1890ff;padding:12px;}
+  img{max-width:900px;border:1px solid #ddd;}
+  summary{cursor:pointer;}
+</style>
+</head><body>
+<h1>AI-style Test Report (Heuristic)</h1>
+<div class="sec">
+  <b>Suite:</b> All Test Suite<br/>
+  <b>Generated:</b> 2026-01-23T17:22:23.539108900
+</div>
+<div class="sec">
+  <h2>Summary</h2>
+  <ul>
+    <li>Passed: 10</li>
+    <li>Failed: 2</li>
+    <li>Skipped: 0</li>
+  </ul>
+</div>
+<div class='sec'><h2>Passed</h2><div class='passed'><b>testCases.TC001_LoginTest.loginTest</b></div><div class='passed'><b>testCases.TC001_LoginTest.enterCredentials</b></div><div class='passed'><b>testCases.TC002_HealthAndWellnessPlan.healthAndWellnessPlanTest</b></div><div class='passed'><b>testCases.TC002_HealthAndWellnessPlan.SelectHealthAndWellnessPlanTest</b></div><div class='passed'><b>testCases.TC004_HomePage.location</b></div><div class='passed'><b>testCases.TC004_HomePage.SearchHospitalTest</b></div><div class='passed'><b>testCases.TC004_HomePage.testFilterCardiologyHospitals</b></div><div class='passed'><b>testCases.TC004_HomePage.isdisplayed</b></div><div class='passed'><b>testCases.TC004_HomePage.testListOfHospitals</b></div><div class='passed'><b>testCases.TC005_LabTestCities.clickOnLogoTest</b></div></div><div class='sec'><h2>Failures (with Heuristic Analysis)</h2><div class='failed'><h3>testCases.TC003_FormFillingTest.formFillingTest</h3><details><summary><b>Stack Trace</b></summary><pre><code>java.lang.AssertionError: The following asserts failed:
+	the given Data in the form is not accepted expected [true] but found [false]
+	at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:46)
+	at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:30)
+	at testCases.TC003_FormFillingTest.formFillingTest(TC003_FormFillingTest.java:34)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at com.intellij.rt.testng.IDEARemoteTestNG.run(IDEARemoteTestNG.java:65)
+	at com.intellij.rt.testng.RemoteTestNGStarter.main(RemoteTestNGStarter.java:105)
+</code></pre></details><details><summary><b>Recent Logs</b></summary><pre><code></code></pre></details><h4>Likely Root Cause</h4><pre><code>Assertion failed. The expected state wasn't met (data, visibility or URL).</code></pre><h4>How to Fix</h4><pre><code>• Print actual value in logs to compare with expected.
+• Add prerequisite waits to ensure the state is ready before asserting.
+• Re-check the test data or environment config (base.url, credentials).
+</code></pre><h4>Suggested Locator/Wait</h4><pre><code>boolean visible = new WebDriverWait(driver, Duration.ofSeconds(10))
+        .until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("img.img-responsive"))).isDisplayed();
+Assert.assertTrue(visible, "Login image should be visible after clicking Login.");</code></pre><h4>Sanity Check to Add</h4><pre><code>Add an assertion for URL contains '/login' or specific heading text.</code></pre><details><summary><b>Copilot Prompt (paste in IDE)</b></summary><div class='prompt'><pre><code>You are my coding assistant inside IntelliJ. Help me fix this failing Selenium+TestNG test.
+
+Test: testCases.TC003_FormFillingTest.formFillingTest
+URL: (unknown)
+
+Stack trace (trimmed):
+java.lang.AssertionError: The following asserts failed:
+	the given Data in the form is not accepted expected [true] but found [false]
+	at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:46)
+	at org.testng.asserts.SoftAssert.assertAll(SoftAssert.java:30)
+	at testCases.TC003_FormFillingTest.formFillingTest(TC003_FormFillingTest.java:34)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequ
+
+Recent Logs (trimmed):
+
+
+Provide:
+1) Likely root cause in 1-2 sentences.
+2) Concrete code changes with Java snippets (locators/waits).
+3) A safer locator based on typical practo.com markup (prefer id, name, data-*; avoid brittle class).
+4) A sanity check I should add after the action.
+
+Keep it short and specific.
+</code></pre></div></details></div><div class='failed'><h3>testCases.TC004_HomePage.writeIntoExcel</h3><details><summary><b>Stack Trace</b></summary><pre><code>java.io.FileNotFoundException: C:\Users\2457235\OneDrive - Cognizant\Desktop\Major\HospitalsList.xlsx (The process cannot access the file because it is being used by another process)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:289)
+	at java.base/java.io.FileOutputStream.&lt;init&gt;(FileOutputStream.java:230)
+	at java.base/java.io.FileOutputStream.&lt;init&gt;(FileOutputStream.java:118)
+	at pageObjects.HomePage.writeHospitalNamesToExcel(HomePage.java:119)
+	at testCases.TC004_HomePage.writeIntoExcel(TC004_HomePage.java:61)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at com.intellij.rt.testng.IDEARemoteTestNG.run(IDEARemoteTestNG.java:65)
+	at com.intellij.rt.testng.RemoteTestNGStarter.main(RemoteTestNGStarter.java:105)
+</code></pre></details><details><summary><b>Recent Logs</b></summary><pre><code></code></pre></details><h4>Likely Root Cause</h4><pre><code>Generic failure. Review stack trace and logs.</code></pre><h4>How to Fix</h4><pre><code>• Add targeted waits around the failing step.
+• Inspect locator stability; replace brittle class-based selectors.
+• Capture and review a screenshot and the last 300 log lines (attached).</code></pre><h4>Suggested Locator/Wait</h4><pre><code>WebElement el = new WebDriverWait(driver, Duration.ofSeconds(10))
+        .until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@id='username']")));
+el.click();</code></pre><h4>Sanity Check to Add</h4><pre><code>Add a post-action check (URL/title/heading) to confirm correct page state.</code></pre><details><summary><b>Copilot Prompt (paste in IDE)</b></summary><div class='prompt'><pre><code>You are my coding assistant inside IntelliJ. Help me fix this failing Selenium+TestNG test.
+
+Test: testCases.TC004_HomePage.writeIntoExcel
+URL: (unknown)
+
+Stack trace (trimmed):
+java.io.FileNotFoundException: C:\Users\2457235\OneDrive - Cognizant\Desktop\Major\HospitalsList.xlsx (The process cannot access the file because it is being used by another process)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:289)
+	at java.base/java.io.FileOutputStream.&lt;init&gt;(FileOutputStream.java:230)
+	at java.base/java.io.FileOutputStream.&lt;init&gt;(FileOutputStream.java:118)
+	at pageObjects.HomePage.writeHospitalNamesToExcel(HomePage.java:119)
+	at testCases.TC004_HomePage.writeIntoExcel(TC004_HomePage.java:61)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.ba
+
+Recent Logs (trimmed):
+
+
+Provide:
+1) Likely root cause in 1-2 sentences.
+2) Concrete code changes with Java snippets (locators/waits).
+3) A safer locator based on typical practo.com markup (prefer id, name, data-*; avoid brittle class).
+4) A sanity check I should add after the action.
+
+Keep it short and specific.
+</code></pre></div></details></div></div><div class='sec'>
+  <h2>Suggested Additions</h2>
+  <ul>
+    <li><b>Flakiness tracking</b>: persist a small JSON with pass/fail history per test to flag flaky tests.</li>
+    <li><b>Top failing locators</b>: parse stack traces for By locators and rank the most failure-prone ones.</li>
+    <li><b>Timing insights</b>: capture time to first meaningful element using timestamps around waits.</li>
+    <li><b>Environment fingerprint</b>: OS, browser version, base URL, build number at the top.</li>
+    <li><b>Auto-fix snippets</b>: embed ready-to-copy code based on the suggestion block.</li>
+  </ul>
+</div>
+</body></html>

@@ -1,0 +1,1 @@
+{"uuid":"9cd4f9a2-22b0-4c0e-b0da-f3c731551da6","name":"All Test Suite","children":["f4ad3fe6-6fe4-4267-9c52-787f1a92c731"],"befores":[{"name":"createDriverOnce","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1769079378216,"stop":1769079387249}],"afters":[],"start":1769079378172,"stop":1769079425496}
