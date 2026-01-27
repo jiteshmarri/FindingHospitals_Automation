@@ -8,6 +8,8 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,6 +49,8 @@ public class LabTest extends BasePage {
 
     public void pushingNamesIntoExcel() throws IOException {
         List<String> cities = storingCityNamesIntoList();
+        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss"));
+        String fileName = "LabTest" + timestamp + ".xlsx";
         FileOutputStream file = new FileOutputStream("C:\\Users\\2457235\\OneDrive - Cognizant\\Desktop\\Major\\CityNames.xlsx");
         XSSFWorkbook workbook = new XSSFWorkbook();
         XSSFSheet sheet = workbook.createSheet("CityNames");
