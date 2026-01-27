@@ -1,5 +1,7 @@
 package testCases;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.testng.annotations.BeforeClass;
 import TestBase.BaseTest;
 import org.testng.annotations.Test;
@@ -9,6 +11,7 @@ import pageObjects.FillingFormAndCapture;
 public class TC003_FormFillingTest extends BaseTest {
     FillingFormAndCapture ffc;
     SoftAssert softAssert = new SoftAssert();
+    private static final Logger logger = LogManager.getLogger(TC003_FormFillingTest.class);
 
     @BeforeClass
     public void init()
@@ -19,6 +22,7 @@ public class TC003_FormFillingTest extends BaseTest {
     @Test(priority = 5)
     public void formFillingTest()
     {
+        logger.info("Form Filling test started");
         ffc.enterName("Suraj");
         ffc.enterOrganizationName("Cognizant");
         ffc.enterContactNumber("630494836");

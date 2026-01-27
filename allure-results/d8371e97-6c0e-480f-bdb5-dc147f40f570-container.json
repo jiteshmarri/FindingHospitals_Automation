@@ -1,0 +1,1 @@
+{"uuid":"d8371e97-6c0e-480f-bdb5-dc147f40f570","name":"testCases.TC005_LabTestCities","children":["b9ae5fb2-1d5a-49dc-9b51-2e7a5e32e2ac"],"befores":[{"name":"init","status":"passed","stage":"finished","description":"","steps":[],"attachments":[],"parameters":[],"start":1769514112756,"stop":1769514112763}],"afters":[],"start":1769514058068,"stop":1769514127545}

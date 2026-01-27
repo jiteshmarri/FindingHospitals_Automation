@@ -15,7 +15,9 @@ import java.util.Properties;
 public class TC001_LoginTest extends BaseTest {
     LoginPage loginPage;
     Properties props ;
+    private static final Logger logger = LogManager.getLogger(TC001_LoginTest.class);
     @BeforeClass
+
     public void init() throws IOException {
         loginPage = new LoginPage(driver);
         props = new Properties();
@@ -29,14 +31,14 @@ public class TC001_LoginTest extends BaseTest {
 
     @Test(priority = 1)
     public void loginTest() {
-
+        logger.info("Login test started");
         loginPage.clickOnLoginPageButton();
         Assert.assertTrue(loginPage.isLoginImageDisplayed());
     }
 
     @Test(priority = 2)
     public void enterCredentials() {
-
+        logger.info("Entering credentials test started");
         loginPage.enterEmail(props.getProperty("userId"));
         loginPage.enterPassword(props.getProperty("password"));
         loginPage.clickOnLoginButton();
