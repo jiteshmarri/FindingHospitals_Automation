@@ -1,0 +1,11 @@
+Wait condition timed out. The element or state didn't become ready in time.
+
+HOW TO FIX:
+• Increase explicit wait or use a more appropriate ExpectedCondition (visibility/clickable/urlContains).
+• Ensure network or animations complete; add wait for document.readyState or specific container.
+
+
+SUGGESTION:
+WebElement el = new WebDriverWait(driver, Duration.ofSeconds(10))
+        .until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("button[type='submit']")));
+el.click();

@@ -1,0 +1,11 @@
+Generic failure. Review stack trace and logs.
+
+HOW TO FIX:
+• Add targeted waits around the failing step.
+• Inspect locator stability; replace brittle class-based selectors.
+• Capture and review a screenshot and the last 300 log lines (attached).
+
+SUGGESTION:
+WebElement el = new WebDriverWait(driver, Duration.ofSeconds(10))
+        .until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//input[@id='username']")));
+el.click();

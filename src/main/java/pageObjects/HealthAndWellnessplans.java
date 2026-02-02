@@ -1,15 +1,22 @@
+
 package pageObjects;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 
 public class HealthAndWellnessplans extends BasePage {
 
+    private final WebDriverWait wait;
+
     //Constructor
-    public HealthAndWellnessplans(WebDriver driver)
-    {
+    public HealthAndWellnessplans(WebDriver driver) {
         super(driver);
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
     }
 
     //Locators
@@ -18,23 +25,17 @@ public class HealthAndWellnessplans extends BasePage {
     By healthAndWellnessHeader = By.xpath("(//h1[@class='ui header title'])[1]");
 
     //Methods
-    public boolean clickOnDropdown()
-    {
-        driver.findElement(clickOnDropdown).click();
+    public boolean clickOnDropdown() {
+        wait.until(ExpectedConditions.elementToBeClickable(clickOnDropdown)).click();
         return true;
     }
 
-    public void selectHealthAndWellnessPlans()
-    {
-        driver.findElement(selectHealthAndWellnessPlans).click();
+    public void selectHealthAndWellnessPlans() {
+        wait.until(ExpectedConditions.elementToBeClickable(selectHealthAndWellnessPlans)).click();
     }
 
-    public String getHealthAndWellnessHeaderText()
-    {
+    public String getHealthAndWellnessHeaderText() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(healthAndWellnessHeader));
         return driver.findElement(healthAndWellnessHeader).getText();
     }
-
-
-
-
 }

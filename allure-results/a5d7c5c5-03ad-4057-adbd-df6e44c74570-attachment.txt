@@ -1,0 +1,11 @@
+Element went stale after a DOM refresh (navigation/AJAX).
+
+HOW TO FIX:
+• Re-find the element just before use.
+• Wrap interaction in a retry with wait for presence/visibility.
+
+
+SUGGESTION:
+WebElement btn = new WebDriverWait(driver, Duration.ofSeconds(10))
+        .until(ExpectedConditions.elementToBeClickable(By.id("login")));
+btn.click();

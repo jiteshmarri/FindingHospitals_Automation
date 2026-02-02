@@ -1,3 +1,4 @@
+
 package pageObjects;
 
 import org.apache.poi.xssf.usermodel.XSSFSheet;
@@ -20,10 +21,14 @@ import java.util.Set;
 
 public class HomePage extends BasePage {
 
+    private final WebDriverWait wait;
+
     //Constructor
     public HomePage(WebDriver driver)
     {
         super(driver);
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(20));
     }
 
     //locators
@@ -39,40 +44,45 @@ public class HomePage extends BasePage {
 
     //Actions
     public Boolean enterLocation(String location) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(locationSearchBox));
+        wait.until(ExpectedConditions.elementToBeClickable(locationSearchBox));
         driver.findElement(locationSearchBox).clear();
         driver.findElement(locationSearchBox).sendKeys(location);
         return true;
     }
 
     public boolean selectSuggestion() {
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.visibilityOfElementLocated(suggestionForLocation))
-                .click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(suggestionForLocation));
+        wait.until(ExpectedConditions.elementToBeClickable(suggestionForLocation)).click();
         return true;
     }
 
     public void enterHospitalName(String hospitalName) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(searchHospitals));
+        wait.until(ExpectedConditions.elementToBeClickable(searchHospitals));
         driver.findElement(searchHospitals).clear();
         driver.findElement(searchHospitals).sendKeys(hospitalName);
     }
 
     public boolean selectHospitalSuggestion() {
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.visibilityOfElementLocated(suggestionForHospital))
-                .click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(suggestionForHospital));
+        wait.until(ExpectedConditions.elementToBeClickable(suggestionForHospital)).click();
         return true;
     }
 
     //Actions
     public List<String> getHospitalsOpen247WithRatingAbove35()
     {
-        new WebDriverWait(driver, Duration.ofSeconds(10))
-                .until(ExpectedConditions.presenceOfElementLocated(hospitalCards));
+        wait.until(ExpectedConditions.presenceOfElementLocated(hospitalCards));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(hospitalCards));
         List<WebElement> cards = driver.findElements(hospitalCards);
         List<String> qualified = new ArrayList<>();
 
         for (int i = 0; i < cards.size(); i++) {
             WebElement card = cards.get(i);
+            // Small, targeted waits for elements inside each card
+            wait.until(ExpectedConditions.visibilityOfNestedElementsLocatedBy(card, nameInCard));
+            wait.until(ExpectedConditions.visibilityOfNestedElementsLocatedBy(card, ratingInCard));
             WebElement rating = card.findElement(ratingInCard);
             WebElement nameEl = card.findElement(nameInCard);
             String hospitalName = nameEl.getText().trim();
@@ -87,12 +97,12 @@ public class HomePage extends BasePage {
 
     public void clickOnCardiologyHospitalsFilter()
     {
-        driver.findElement(clickOnCardiologyHospitalsFilter).click();
+        wait.until(ExpectedConditions.elementToBeClickable(clickOnCardiologyHospitalsFilter)).click();
     }
 
     public void isHospitalShowing()
     {
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(25));
+        WebDriverWait localWait = new WebDriverWait(driver, Duration.ofSeconds(25));
         JavascriptExecutor js = (JavascriptExecutor) driver;
         for (int i = 0; i < 12; i++) {
             js.executeScript("window.scrollBy(0,600);");
@@ -102,10 +112,11 @@ public class HomePage extends BasePage {
             }
         }
 
-        wait.until(ExpectedConditions.presenceOfElementLocated(hospital));
+        localWait.until(ExpectedConditions.presenceOfElementLocated(hospital));
+        localWait.until(ExpectedConditions.visibilityOfElementLocated(hospital));
         WebElement el = driver.findElement(hospital);
         js.executeScript("arguments[0].scrollIntoView({block:'center'});", el);
-        wait.until(ExpectedConditions.elementToBeClickable(hospital)).click();
+        localWait.until(ExpectedConditions.elementToBeClickable(hospital)).click();
     }
 
     public void backToPreviousPage() {
