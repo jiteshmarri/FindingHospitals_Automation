@@ -1,0 +1,12 @@
+Element not found. Locator may be brittle or the element hasn't appeared yet.
+
+HOW TO FIX:
+• Prefer stable locators (id, name, data-testid) over dynamic class combos.
+• Add an explicit wait for visibility or presence before interacting.
+• Re-check the page flow; ensure you navigated to the correct state.
+
+
+SUGGESTION:
+WebElement el = new org.openqa.selenium.support.ui.WebDriverWait(driver, java.time.Duration.ofSeconds(10))
+        .until(org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(By.id("username")));
+el.click();

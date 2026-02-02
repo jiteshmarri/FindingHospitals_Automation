@@ -1,19 +1,13 @@
-2026-01-27 17:06:35 INFO  TC001_LoginTest:34 - Login test started
-2026-01-27 17:06:37 INFO  TC001_LoginTest:41 - Entering credentials test started
-2026-01-27 17:10:58 INFO  TC001_LoginTest:34 - Login test started
-2026-01-27 17:11:00 INFO  TC001_LoginTest:41 - Entering credentials test started
-2026-01-27 17:11:04 INFO  TC001_LoginTest:21 - Health and Wellness Plan test started
-2026-01-27 17:11:04 INFO  TC001_LoginTest:28 - Selecting Health and Wellness Plan test started
-2026-01-27 17:18:05 INFO  TC001_LoginTest:34 - Login test started
-2026-01-27 17:18:06 INFO  TC001_LoginTest:41 - Entering credentials test started
-2026-01-27 17:18:11 INFO  TC002_HealthAndWellnessPlan:21 - Health and Wellness Plan test started
-2026-01-27 17:18:11 INFO  TC002_HealthAndWellnessPlan:28 - Selecting Health and Wellness Plan test started
-2026-01-27 17:18:14 INFO  TC003_FormFillingTest:25 - Form Filling test started
-2026-01-27 17:18:19 INFO  TC004_HomePage:30 - Location test started
-2026-01-27 17:18:19 INFO  TC004_HomePage:39 - Search Hospital test started
-2026-01-27 17:18:27 INFO  TC004_HomePage:54 - Filter Cardiology Hospitals test started
-2026-01-27 17:18:31 INFO  TC004_HomePage:60 - Verifying Hospital Display test started
-2026-01-27 17:18:41 INFO  TC004_HomePage:47 - Listing Hospitals test started
-2026-01-27 17:18:42 INFO  TC004_HomePage:67 - Writing Hospital Names to Excel test started
-2026-01-27 17:18:45 INFO  TC005_LabTestCities:27 - Lab Test Cities extraction started
-2026-01-27 17:19:09 INFO  BaseTest:44 - Driver has been closed.
+2026-02-02 08:56:00 INFO  TC001_LoginTest:34 - Login test started
+2026-02-02 08:56:02 INFO  TC001_LoginTest:41 - Entering credentials test started
+2026-02-02 08:56:06 INFO  TC002_HealthAndWellnessPlan:21 - Health and Wellness Plan test started
+2026-02-02 08:56:07 INFO  TC002_HealthAndWellnessPlan:28 - Selecting Health and Wellness Plan test started
+2026-02-02 08:56:11 INFO  TC003_FormFillingTest:25 - Form Filling test started
+2026-02-02 08:56:35 INFO  TC004_HomePage:30 - Location test started
+2026-02-02 08:56:35 INFO  TC004_HomePage:39 - Search Hospital test started
+2026-02-02 08:56:42 INFO  TC004_HomePage:54 - Filter Cardiology Hospitals test started
+2026-02-02 08:56:47 INFO  TC004_HomePage:60 - Verifying Hospital Display test started
+2026-02-02 08:56:56 INFO  TC004_HomePage:47 - Listing Hospitals test started
+2026-02-02 08:56:59 INFO  TC004_HomePage:67 - Writing Hospital Names to Excel test started
+2026-02-02 08:57:04 INFO  TC005_LabTestCities:27 - Lab Test Cities extraction started
+2026-02-02 08:57:23 INFO  BaseTest:44 - Driver has been closed.
